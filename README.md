@@ -73,6 +73,19 @@ You can log in with the default credentials: `admin` / `admin`.
 
 The database connection string is `mysql://db:db@db/db`.
 
+### Update DDEV configuration
+
+We need to make sure that the local `git` user can be used inside the DDEV container. Inside your project directory, run:
+
+```shell
+mkdir -p ~/.ddev/homeadditions/.ssh
+cp ~/.ssh/config .ddev/homeadditions/.ssh/config
+cp ~/.gitconfig .ddev/homeadditions/.gitconfig
+touch .ddev/homeadditions/.gitignore
+ddev auth ssh # use SSH agent forwarding
+ddev restart
+```
+
 ### Additional tools and services
 
 Type `ddev describe` to see the list of services in your project.
